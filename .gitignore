@@ -1,2 +1,5 @@
 __pycache__/
 *.pyc
+architecture.finalize.json
+architecture.finalize-summary.json
+architecture.browser-check.json

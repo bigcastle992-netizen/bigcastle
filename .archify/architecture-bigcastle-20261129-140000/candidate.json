@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "bigcastle 저장소 구조",
+    "output": "architecture.html",
+    "locale": "ko",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/bigcastle992-netizen/bigcastle",
+      "revision": "834f79badaf821df698a4af73d28b0134ca6e621"
+    }
+  },
+  "layout": { "mode": "auto" },
+  "components": [
+    { "id": "user", "type": "external", "label": "사용자", "sublabel": "Claude Code", "sources": [{ "path": "SKILLS-GUIDE.md", "line": 3, "end_line": 4 }] },
+    { "id": "guide", "type": "frontend", "label": "SKILLS-GUIDE.md", "sublabel": "스킬 실습 가이드", "sources": [{ "path": "SKILLS-GUIDE.md", "line": 1, "end_line": 6 }] },
+    { "id": "skills", "type": "backend", "label": ".claude/skills/", "sublabel": "스킬 79개", "sources": [{ "path": ".claude/skills" }] },
+    { "id": "grill", "type": "backend", "label": "grill-me", "sublabel": "grilling 호출", "sources": [{ "path": ".claude/skills/grill-me/SKILL.md", "line": 1, "end_line": 7 }] },
+    { "id": "grilling", "type": "backend", "label": "grilling", "sublabel": "인터뷰 본체", "sources": [{ "path": ".claude/skills/grilling/SKILL.md", "line": 1, "end_line": 30 }] },
+    { "id": "hk", "type": "backend", "label": "humanize-korean", "sublabel": "윤문 오케스트레이터", "sources": [{ "path": ".claude/skills/humanize-korean/SKILL.md", "line": 127, "end_line": 138 }] },
+    { "id": "scripts", "type": "backend", "label": "scripts/", "sublabel": "점수·게이트 10종", "sources": [{ "path": ".claude/skills/humanize-korean/scripts" }] },
+    { "id": "agents", "type": "backend", "label": ".claude/agents/", "sublabel": "진단·윤문·마무리", "sources": [{ "path": ".claude/agents" }] },
+    { "id": "lic", "type": "security", "label": "LICENSE-*.txt", "sublabel": "출처별 MIT 8종", "sources": [{ "path": ".claude/skills/LICENSE-ponytail.txt", "line": 1, "end_line": 3 }] },
+    { "id": "upstream", "type": "external", "label": "업스트림 저장소", "sublabel": "GitHub 공식 repo", "sources": [{ "path": ".claude/skills/LICENSE-ponytail.txt", "line": 1, "end_line": 3 }] },
+    { "id": "readme", "type": "frontend", "label": "README.md", "sublabel": "예약 작업 안내", "sources": [{ "path": "README.md", "line": 1, "end_line": 10 }] },
+    { "id": "sched", "type": "external", "label": "예약 작업", "sublabel": "평일 08:40 KST", "sources": [{ "path": "README.md", "line": 4, "end_line": 8 }] },
+    { "id": "stock", "type": "backend", "label": "stock-briefing", "sublabel": "prompt.md", "sources": [{ "path": "stock-briefing/prompt.md", "line": 1, "end_line": 18 }] }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": ".claude/", "wraps": ["skills", "grill", "grilling", "hk", "scripts", "agents", "lic"] }
+  ],
+  "connections": [
+    { "id": "user-skills", "from": "user", "to": "skills", "label": "/스킬 호출", "variant": "emphasis" },
+    { "id": "guide-skills", "from": "guide", "to": "skills", "label": "사용법 안내" },
+    { "id": "upstream-skills", "from": "upstream", "to": "skills", "label": "복사 설치", "variant": "dashed" },
+    { "id": "skills-lic", "from": "skills", "to": "lic", "label": "라이선스 동봉", "variant": "dashed" },
+    { "id": "skills-grill", "from": "skills", "to": "grill", "label": "/grill-me" },
+    { "id": "grill-grilling", "from": "grill", "to": "grilling", "label": "Skill 호출" },
+    { "id": "skills-hk", "from": "skills", "to": "hk", "label": "/humanize" },
+    { "id": "hk-scripts", "from": "hk", "to": "scripts", "label": "게이트 실행" },
+    { "id": "hk-agents", "from": "hk", "to": "agents", "label": "Agent 호출" },
+    { "id": "sched-stock", "from": "sched", "to": "stock", "label": "프롬프트 실행" },
+    { "id": "readme-stock", "from": "readme", "to": "stock", "label": "설명" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "스킬 계층", "items": ["grill-me는 grilling을 호출만 하는 얇은 래퍼", "humanize-korean은 scripts/와 에이전트 3종에 의존"] },
+    { "dot": "emerald", "title": "예약 작업", "items": ["평일 월~금 08:40 KST, 푸시 켜짐·이메일 꺼짐", "다른 PC에서는 프롬프트를 복사해 같은 스케줄로 등록"] }
+  ]
+}
