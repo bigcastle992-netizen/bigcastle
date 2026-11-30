@@ -2937,7 +2937,7 @@ details.bc-toc a:hover{color:var(--stamp)!important}
 
             <b:if cond='data:post.featuredImage'>
               <div class='snippet-thumbnail'>
-                <b:include data='{                                     image: data:post.featuredImage,                                     imageSizes: [256, 512, 945],                                     imageRatio: &quot;4:3&quot;,                                     sourceSizes: &quot;(max-width: 600px) 46vw, 360px&quot;                                  }' name='responsiveImage'/>
+                <b:include data='{                                     image: data:post.featuredImage,                                     imageSizes: [32, 64, 128, 256],                                     imageRatio: &quot;1:1&quot;,                                     sourceSizes: &quot;(max-width: 800px) 20vw, 128px&quot;                                  }' name='responsiveImage'/>
               </div>
             </b:if>
             <b:include cond='data:post' data='post' name='postSnippet'/>

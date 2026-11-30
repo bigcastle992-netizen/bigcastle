@@ -32,8 +32,9 @@ new="""<div class='bc-pass'>
 i=x.index(old,fp); x=x[:i]+new+x[i+len(old):]
 # 목록 썸네일: 4:3 카드 이미지
 o2="imageSizes: [32, 64, 128, 256],                                     imageRatio: &quot;1:1&quot;,                                     sourceSizes: &quot;(max-width: 800px) 20vw, 128px&quot;"
-assert o2 in x
-x=x.replace(o2,"imageSizes: [256, 512, 945],                                     imageRatio: &quot;4:3&quot;,                                     sourceSizes: &quot;(max-width: 600px) 46vw, 360px&quot;")
+b1=x.index("<b:widget id='Blog1'")           # 내장 기본 서식(defaultmarkups)은 건드리지 않고 Blog1 위젯 안에서만 변경
+i2=x.index(o2,b1)
+x=x[:i2]+"imageSizes: [256, 512, 945],                                     imageRatio: &quot;4:3&quot;,                                     sourceSizes: &quot;(max-width: 600px) 46vw, 360px&quot;"+x[i2+len(o2):]
 # 나라별 도장 위젯(Label2): Label1 복제
 s=x.index("<b:widget id='Label1'"); e=x.index("</b:widget>",s)+len("</b:widget>")
 blk=x[s:e]
@@ -43,4 +44,9 @@ assert b2!=blk and "여권 도장" in b2 and "인도네시아" in b2
 x=x[:e]+"\n        "+b2+x[e:]
 ET.fromstring(x.encode("utf-8"))   # XML 정상 여부 확인
 open(B+"theme-a.xml","w",encoding="utf-8").write(x)
+# 진단 1: 새 CSS만 적용(구조·위젯·글꼴 변경 없음)
+y="\n".join(L[:2656]+css.split("\n")+L[2786:])
+y=y.replace("가장 최근에","가장 최근에")
+ET.fromstring(y.encode("utf-8"))
+open(B+"theme-a-css-only.xml","w",encoding="utf-8").write(y)
 print("OK",len(x),"bytes")
