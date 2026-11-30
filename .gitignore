@@ -3,3 +3,4 @@ __pycache__/
 architecture.finalize.json
 architecture.finalize-summary.json
 architecture.browser-check.json
+node_modules/
