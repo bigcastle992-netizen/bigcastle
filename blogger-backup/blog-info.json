@@ -1,0 +1,23 @@
+{
+ "kind": "blogger#blog",
+ "id": "6310485661411899821",
+ "name": "정보냥이의 맛집과 여행 노트",
+ "description": "",
+ "published": "2026-11-26T20:06:57-08:00",
+ "updated": "2026-11-29T15:23:33-08:00",
+ "url": "https://infonyangi.blogspot.com/",
+ "selfLink": "https://www.googleapis.com/blogger/v3/blogs/6310485661411899821",
+ "posts": {
+  "totalItems": 12,
+  "selfLink": "https://www.googleapis.com/blogger/v3/blogs/6310485661411899821/posts"
+ },
+ "pages": {
+  "totalItems": 1,
+  "selfLink": "https://www.googleapis.com/blogger/v3/blogs/6310485661411899821/pages"
+ },
+ "locale": {
+  "language": "ko",
+  "country": "",
+  "variant": ""
+ }
+}
