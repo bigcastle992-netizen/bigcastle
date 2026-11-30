@@ -1,0 +1,43 @@
+/* 정보냥이 블로그 본문 디자인 — 시안 A "바다 매거진"
+   모든 선택자는 .bc-post 아래로 한정해서 테마 CSS와 충돌하지 않게 한다. */
+body .bc-post{--bc-ink:#10242b;--bc-mute:#5b6e75;--bc-acc:#0b7285;--bc-paper:#eef6f7;--bc-line:#d5e3e6;--bc-pop:#ffd43b;
+  --bc-serif:'Noto Serif KR','Noto Serif CJK KR','Nanum Myeongjo','AppleMyungjo',serif;
+  color:var(--bc-ink);font-size:17px;line-height:1.85;word-break:keep-all;overflow-wrap:break-word}
+body .bc-post p{margin:0 0 1.1em}
+body .bc-post a{color:var(--bc-acc)}
+body .bc-post>p:first-of-type{font-family:var(--bc-serif);font-size:1.18em;line-height:1.85}
+
+/* 제목 */
+body .bc-post h2{font-family:var(--bc-serif);font-size:1.5em;line-height:1.3;letter-spacing:-.02em;font-weight:700;
+  margin:2.4em 0 .7em;padding:.7em 0 0;border:0;border-top:3px solid var(--bc-ink);background:none;color:var(--bc-ink)}
+body .bc-post h3{font-family:var(--bc-serif);font-size:1.2em;line-height:1.35;font-weight:700;margin:1.8em 0 .5em;border:0;background:none;color:var(--bc-ink)}
+
+/* 목차 */
+body .bc-post .bc-toc{margin:1.6em 0;padding:.9em 1.1em;background:var(--bc-paper);border:0;border-radius:14px}
+body .bc-post .bc-toc summary{cursor:pointer;font-weight:700;color:var(--bc-ink);padding:.2em 0}
+body .bc-post .bc-toc ol{margin:.7em 0 .2em;padding-left:1.3em;line-height:1.95}
+body .bc-post .bc-toc a{font-weight:600;text-decoration:none;color:var(--bc-acc)}
+
+/* 장소 카드 (티켓) */
+body .bc-post .bc-info{background:#fff;border:2px solid var(--bc-ink);border-radius:16px;padding:1em 1.2em 1.1em;margin:1.4em 0}
+body .bc-post .bc-info h3{display:flex;align-items:center;gap:.6em;margin:0 0 .7em;padding:0 0 .7em;border-bottom:2px dashed var(--bc-line);font-size:1.15em}
+body .bc-post .bc-info h3:before{content:"";flex:none;width:.8em;height:.8em;background:var(--bc-pop);border:2px solid var(--bc-ink);border-radius:50% 50% 50% 0;transform:rotate(-45deg)}
+body .bc-post .bc-info table,body .bc-post .bc-info tbody{display:block;width:100%;border:0;margin:0;background:none}
+body .bc-post .bc-info tr{display:grid;grid-template-columns:4.2em 1fr;gap:0 .8em;padding:.25em 0;border:0;background:none}
+body .bc-post .bc-info th{text-align:left;font-weight:400;color:var(--bc-mute);font-size:.9em;padding:0;border:0;background:none;white-space:nowrap}
+body .bc-post .bc-info td{padding:0;border:0;font-size:.93em;line-height:1.7;background:none}
+body .bc-post .bc-map{display:inline-block;margin-top:.8em;padding:.4em 1em;background:var(--bc-ink);color:#fff;border-radius:99px;text-decoration:none;font-size:.88em}
+
+/* 요약 / 팁 */
+body .bc-post .bc-summary{background:var(--bc-ink);color:#fff;border-radius:18px;padding:1.2em 1.4em;margin:1.6em 0}
+body .bc-post .bc-summary b{display:block;font-family:var(--bc-serif);font-size:1.15em;margin-bottom:.4em;color:#fff}
+body .bc-post .bc-summary ul{margin:0;padding-left:1.2em}
+body .bc-post .bc-summary li{margin:.2em 0;line-height:1.7}
+body .bc-post .bc-tip{border-left:6px solid var(--bc-pop);background:#fffbe6;padding:.9em 1.1em;border-radius:0 12px 12px 0;margin:1.4em 0;font-size:.95em;line-height:1.75}
+
+/* 사진 / 영상 / 인용 */
+body .bc-post .bc-photo{margin:1.4em 0}
+body .bc-post .bc-photo img{display:block;width:100%;height:auto;border-radius:14px}
+body .bc-post .bc-photo figcaption{font-size:.82em;line-height:1.6;color:var(--bc-mute);margin-top:.5em}
+body .bc-post .bc-video{border-radius:14px;overflow:hidden;margin:1.4em 0}
+body .bc-post blockquote{margin:1.4em 0;padding:.2em 0 .2em 1em;border-left:4px solid var(--bc-line);color:var(--bc-mute)}
