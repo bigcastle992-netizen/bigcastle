@@ -37,10 +37,14 @@ i2=x.index(o2,b1)
 x=x[:i2]+"imageSizes: [256, 512, 945],                                     imageRatio: &quot;4:3&quot;,                                     sourceSizes: &quot;(max-width: 600px) 46vw, 360px&quot;"+x[i2+len(o2):]
 # 나라별 도장 위젯(Label2): Label1 복제
 s=x.index("<b:widget id='Label1'"); e=x.index("</b:widget>",s)+len("</b:widget>")
-blk=x[s:e]
+blk0=x[s:e]
+blk=(blk0.replace("<b:widget-setting name='selectedLabelsList'>맛집,여행</b:widget-setting>","<b:widget-setting name='selectedLabelsList'/>")
+         .replace("<b:widget-setting name='showType'>SELECTED</b:widget-setting>","<b:widget-setting name='showType'>ALL</b:widget-setting>"))
+assert blk!=blk0
+x=x[:s]+blk+x[e:]; e=s+len(blk)
 b2=(blk.replace("id='Label1'","id='Label2'").replace("title='카테고리'","title='여권 도장'")
-       .replace("<b:widget-setting name='selectedLabelsList'>맛집,여행</b:widget-setting>","<b:widget-setting name='selectedLabelsList'>일본,중국,대만,베트남,인도네시아,국내여행</b:widget-setting>"))
-assert b2!=blk and "여권 도장" in b2 and "인도네시아" in b2
+       )
+assert b2!=blk and "여권 도장" in b2
 x=x[:e]+"\n        "+b2+x[e:]
 ET.fromstring(x.encode("utf-8"))   # XML 정상 여부 확인
 open(B+"theme-a.xml","w",encoding="utf-8").write(x)

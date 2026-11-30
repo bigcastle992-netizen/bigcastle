@@ -2780,7 +2780,11 @@ details.bc-toc a:hover{color:var(--stamp)!important}
 .Label li a{display:block!important;padding:6px 8px 6px 14px;font-weight:500;font-size:14px;color:var(--navy)!important}
 .Label .label-count{float:none!important;margin:0 12px 0 0;font-size:12px;color:var(--stamp-d)!important;font-weight:700}
 .Label .label-count::before,.Label .label-count::after{content:none}
-.Label li:has(a[href*="label/나는솔로"]),.Label li:has(a[href*="label/%EB%82%98%EB%8A%94%EC%86%94%EB%A1%9C"]){display:none!important}
+/* 라벨 위젯은 ALL로 불러오고, 보여줄 라벨만 CSS로 선택 */
+#Label1 .widget-content li{display:none!important}
+#Label1 .widget-content li:has(a[href$="label/%EB%A7%9B%EC%A7%91"]),#Label1 .widget-content li:has(a[href$="label/맛집"]),#Label1 .widget-content li:has(a[href$="label/%EC%97%AC%ED%96%89"]),#Label1 .widget-content li:has(a[href$="label/여행"]){display:inline-flex!important}
+#Label2 .widget-content li{display:none!important}
+#Label2 .widget-content li:has(a[href$="label/%EC%9D%BC%EB%B3%B8"]),#Label2 .widget-content li:has(a[href$="label/일본"]),#Label2 .widget-content li:has(a[href$="label/%EC%A4%91%EA%B5%AD"]),#Label2 .widget-content li:has(a[href$="label/중국"]),#Label2 .widget-content li:has(a[href$="label/%EB%8C%80%EB%A7%8C"]),#Label2 .widget-content li:has(a[href$="label/대만"]),#Label2 .widget-content li:has(a[href$="label/%EB%B2%A0%ED%8A%B8%EB%82%A8"]),#Label2 .widget-content li:has(a[href$="label/베트남"]),#Label2 .widget-content li:has(a[href$="label/%EC%9D%B8%EB%8F%84%EB%84%A4%EC%8B%9C%EC%95%84"]),#Label2 .widget-content li:has(a[href$="label/인도네시아"]),#Label2 .widget-content li:has(a[href$="label/%EA%B5%AD%EB%82%B4%EC%97%AC%ED%96%89"]),#Label2 .widget-content li:has(a[href$="label/국내여행"]){display:flex!important}
 /* 여권 도장: 나라별 라벨 */
 #Label2 .widget-content ul{gap:12px;margin-top:12px}
 #Label2 li{width:92px;height:92px;border:3px solid var(--stamp);border-radius:50%;background:transparent;position:relative;flex-direction:column;justify-content:center;align-items:center;text-align:center;transform:rotate(-5deg);opacity:.93}
@@ -4193,8 +4197,8 @@ details.bc-toc a:hover{color:var(--stamp)!important}
           <b:widget-settings>
             <b:widget-setting name='sorting'>ALPHA</b:widget-setting>
             <b:widget-setting name='display'>LIST</b:widget-setting>
-            <b:widget-setting name='selectedLabelsList'>맛집,여행</b:widget-setting>
-            <b:widget-setting name='showType'>SELECTED</b:widget-setting>
+            <b:widget-setting name='selectedLabelsList'/>
+            <b:widget-setting name='showType'>ALL</b:widget-setting>
             <b:widget-setting name='showFreqNumbers'>true</b:widget-setting>
           </b:widget-settings>
           <b:includable id='main' var='this'>
@@ -4224,8 +4228,8 @@ details.bc-toc a:hover{color:var(--stamp)!important}
           <b:widget-settings>
             <b:widget-setting name='sorting'>ALPHA</b:widget-setting>
             <b:widget-setting name='display'>LIST</b:widget-setting>
-            <b:widget-setting name='selectedLabelsList'>일본,중국,대만,베트남,인도네시아,국내여행</b:widget-setting>
-            <b:widget-setting name='showType'>SELECTED</b:widget-setting>
+            <b:widget-setting name='selectedLabelsList'/>
+            <b:widget-setting name='showType'>ALL</b:widget-setting>
             <b:widget-setting name='showFreqNumbers'>true</b:widget-setting>
           </b:widget-settings>
           <b:includable id='main' var='this'>
