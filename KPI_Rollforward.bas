@@ -117,6 +117,13 @@ Private Function NormAddr(ByVal addr As String) As String
     Dim s As String, tok As String, pp As Variant, i As Long
     Dim p As String, rest As String, t As String
     s = TrimAll(addr)
+    ' 광주시 광산구/북구... = 광주광역시 (경기 광주시 아님)
+    If Left$(s, 3) = "광주시" Then
+        rest = LTrimSp(Mid$(s, 4))
+        Select Case FirstTok(rest)
+            Case "광산구", "북구", "서구", "동구", "남구": s = "광주 " & rest
+        End Select
+    End If
     tok = FirstTok(s)
     If gKnownCity.Exists(tok) Then s = gKnownCity(tok) & s
     pp = ProvPairs()
@@ -277,6 +284,10 @@ Public Sub Run_Monthly_KPI()
                     g = NormAddr(Cs(v(r, 6)))
                     aL = Juso(g)
                     Classify aL, kw, dae
+                    ' 고객사별 예외: 용마로지스 안성센터 = 제주 제주시 (제주권)
+                    If InStr(Replace(Cs(v(r, 4)), " ", ""), "용마로지스안성센터") > 0 Then
+                        g = "제주제주시": aL = "제주": kw = "제주권": dae = "제주권"
+                    End If
                     dRaw(rc) = CDate(v(r, 1)): kwA(rc) = kw: daeA(rc) = dae: LA(rc) = aL: gA(rc) = g
                     raw(rc, 1) = CDate(v(r, 1))
                     raw(rc, 2) = Cs(v(r, 2))
