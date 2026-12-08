@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '작업 규칙: 모든 작업 전에 맞는 스킬이 있는지 확인하고, 있으면 Skill 도구로 먼저 호출한다. grilling(/grill-me)은 사용자가 직접 부를 때만 실행한다. 자세한 내용은 CLAUDE.md 참고.'"
+          }
+        ]
+      }
+    ]
+  }
+}
